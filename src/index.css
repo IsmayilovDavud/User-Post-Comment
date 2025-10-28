@@ -1,0 +1,110 @@
+/* === Ümumi səhifə düzəni === */
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #f4f6f8;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.AllSector {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  height: 100vh;
+  padding: 30px;
+  gap: 30px;
+}
+
+/* === Yuxarıdakı düymələr sektoru === */
+.ButtonsSector {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+.ButtonsSector button {
+  padding: 10px 25px;
+  font-size: 16px;
+  border: none;
+  border-radius: 10px;
+  background-color: #007bff;
+  color: white;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.ButtonsSector button:hover {
+  background-color: #0056b3;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+/* === Data hissəsi (Users, Posts, Comments) === */
+.DataSector {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  width: 90%;
+  height: 70vh;
+}
+
+/* Hər bir Data bölməsi üçün ortaq dizayn */
+.UsersData,
+.PostsData,
+.CommentsData {
+  display: grid;
+  grid-template-columns: repeat(4,auto);
+  background-color: white;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+  overflow-y: auto;
+  transition: all 0.25s ease;
+}
+
+.UsersData:hover,
+.PostsData:hover,
+.CommentsData:hover {
+  transform: scale(1.02);
+  box-shadow: 0 5px 16px rgba(0, 0, 0, 0.15);
+}
+
+/* === Scrollbar dizaynı (estetik) === */
+.UsersData::-webkit-scrollbar,
+.PostsData::-webkit-scrollbar,
+.CommentsData::-webkit-scrollbar {
+  width: 8px;
+}
+
+.UsersData::-webkit-scrollbar-thumb,
+.PostsData::-webkit-scrollbar-thumb,
+.CommentsData::-webkit-scrollbar-thumb {
+  background-color: #007bff;
+  border-radius: 10px;
+}
+
+/* === Responsivlik === */
+@media (max-width: 900px) {
+  .DataSector {
+    flex-direction: column;
+    height: auto;
+  }
+
+  .UsersData,
+  .PostsData,
+  .CommentsData {
+    width: 100%;
+  }
+}
+
+/* .userCard,
+.commentCard,
+.postCard {
+  background-color: white;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+  overflow-y: auto;
+  transition: all 0.25s ease;
+} */
